@@ -4,9 +4,13 @@ default_to_workspace = false
 [tasks.upgrade]
 dependencies = ["upgrade-internal", "update"]
 
+# `cargo upgrade` (cargo-edit) does not honor `global-min-publish-age` yet, so it only handles
+# breaking versions; `cargo update` handles compatible ones and does enforce the cooldown.
+# If a breaking version is still in cooldown, the upgrade fails: revert that line in Cargo.toml.
+# https://github.com/killercup/cargo-edit/issues/963
 [tasks.upgrade-internal]
 command = "cargo"
-args = ["upgrade", "-i", "-v"]
+args = ["upgrade", "--incompatible", "allow", "--compatible", "ignore", "-v"]
 
 [tasks.update]
 command = "cargo"
