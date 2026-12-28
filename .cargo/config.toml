@@ -1,10 +1,17 @@
+[build]
+# Fail every cargo command (build, check, clippy, test...) on lint warnings in our own crates.
+# Override temporarily with `CARGO_BUILD_WARNINGS=warn`.
+warnings = "deny"
+
+[registry]
+# Cooldown: ignore crate versions published less than 2 days ago (needs cargo 1.100+).
+# Versions already in Cargo.lock are still accepted.
+global-min-publish-age = "2 days"
+
 [cargo-new]
 name = "Your name"
 email = "name@example.com"
 vcs = "none"
-
-[target.x86_64-pc-windows-msvc]
-rustflags = ["-C", "link-arg=-fuse-ld=lld"]
 
 [target.x86_64-pc-windows-gnu]
 rustflags = ["-C", "link-arg=-fuse-ld=lld"]

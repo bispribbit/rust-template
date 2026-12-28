@@ -15,9 +15,9 @@ license = "MIT OR Apache-2.0"
 database = { path = "crates/database" }
 
 # External workspace dependencies
-anyhow = { version = "1.0.103" }
-sqlx = { version = "0.9.0", features = ["runtime-tokio", "tls-rustls", "postgres", "migrate"] }
-tokio = { version = "1.52.3", features = ["rt-multi-thread", "macros"] }
+anyhow = { version = "1.0.105" }
+sqlx = { version = "0.9.1", features = ["runtime-tokio", "tls-rustls", "postgres", "migrate"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros"] }
 
 [workspace.lints.rust]
 future_incompatible = { level = "warn", priority = -1 }
@@ -28,7 +28,7 @@ rust_2024_compatibility = { level = "warn", priority = -1 }
 
 tail_expr_drop_order = { level = "allow" } # Warns on all significant drop
 
-elided-lifetimes-in-paths = "allow" # Adds lots of noise in Bevy code for no benefit
+elided_lifetimes_in_paths = "allow" # Adds lots of noise in Bevy code for no benefit
 unsafe_code = "deny"
 
 [workspace.lints.clippy]

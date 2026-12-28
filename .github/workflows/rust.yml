@@ -13,11 +13,30 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    # sqlx's `query!` macros check queries against a live database at compile time
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+
     steps:
     - uses: actions/checkout@v4
     - uses: actions-rs/toolchain@v1
       with:
-        toolchain: 1.96.1
+        toolchain: 1.100.1
         override: true
         components: rustfmt, clippy
 
@@ -26,6 +45,15 @@ jobs:
 
     - name: Cargo Fmt
       run: cargo fmt --all -- --check
+
+    - name: Install cargo-binstall
+      uses: cargo-bins/cargo-binstall@main
+
+    - name: Install sqlx-cli
+      run: cargo binstall sqlx-cli -y
+
+    - name: Run Migrations
+      run: sqlx migrate run --source crates/database/migrations
 
     - name: Cargo Clippy
       run: cargo clippy --all-features --all-targets -- -D warnings

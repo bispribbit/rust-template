@@ -71,6 +71,7 @@ allow = [
     "ISC",
     "MIT",
     "MPL-2.0",                        # Considered copyleft. Fine as long as you don't modify anything.
+    "Unicode-3.0",
     "Zlib",
 ]
 
@@ -82,7 +83,9 @@ confidence-threshold = 0.93
 
 # Allow 1 or more licenses on a per-crate basis, so that particular licenses
 # aren't accepted for every possible crate as with the normal allow list
-exceptions = []
+exceptions = [
+    { allow = ["CDLA-Permissive-2.0"], crate = "webpki-roots" }, # Permissive data license for the Mozilla CA certificates
+]
 
 # Some crates don't have (easily) machine readable licensing information,
 # adding a clarification entry for it allows you to manually specify the
